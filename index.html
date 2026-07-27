@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A simple task list interface built with semantic HTML5 and CSS." />
+    <title>Task List</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <h1>Task List</h1>
+      <p class="tagline">Keep track of what needs doing today.</p>
+    </header>
+
+    <main class="site-main">
+      <section class="card" aria-labelledby="add-task-heading">
+        <h2 id="add-task-heading">Add a task</h2>
+
+        <form class="task-form" action="#" method="post">
+          <div class="field">
+            <label for="task-title">Task</label>
+            <input
+              type="text"
+              id="task-title"
+              name="task-title"
+              placeholder="e.g. Finish the internship assignment"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="task-due">Due date</label>
+            <input type="date" id="task-due" name="task-due" />
+          </div>
+
+          <div class="field">
+            <label for="task-priority">Priority</label>
+            <select id="task-priority" name="task-priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Add task</button>
+            <button type="reset" class="btn btn-secondary">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="task-list-heading">
+        <h2 id="task-list-heading">Your tasks</h2>
+
+        <ul class="task-list">
+          <li class="task-item">
+            <input type="checkbox" id="task-1" class="task-check" checked />
+            <label for="task-1" class="task-label">Set up the project repository</label>
+            <span class="badge badge-low">Low</span>
+            <time datetime="2026-07-27">Jul 27</time>
+          </li>
+
+          <li class="task-item">
+            <input type="checkbox" id="task-2" class="task-check" />
+            <label for="task-2" class="task-label">Build the semantic HTML structure</label>
+            <span class="badge badge-medium">Medium</span>
+            <time datetime="2026-07-28">Jul 28</time>
+          </li>
+
+          <li class="task-item">
+            <input type="checkbox" id="task-3" class="task-check" />
+            <label for="task-3" class="task-label">Style the layout with Flexbox</label>
+            <span class="badge badge-high">High</span>
+            <time datetime="2026-07-29">Jul 29</time>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Built with semantic HTML5 and CSS.</p>
+    </footer>
+  </body>
+</html>
