@@ -9,6 +9,7 @@ Each task is delivered as its own pull request:
 | 1 | Semantic HTML5 structure and basic CSS styling | Done |
 | 2 | JavaScript form submission handling | Done |
 | 3 | Basic backend server | Done |
+| 4 | In-memory CRUD endpoints | Done |
 
 ## Files
 
@@ -54,13 +55,7 @@ Open the browser devtools console (F12) to see the logged output.
 ## Backend server
 
 An Express server lives in `server.js`. It listens on port `3000` by default
-(override with the `PORT` environment variable) and exposes one test endpoint:
-
-| Method | Path | Response |
-| --- | --- | --- |
-| `GET` | `/` | `200` — `{ "message": "Server is running" }` |
-
-Any other path returns `404` with `{ "error": "Not found" }`.
+(override with the `PORT` environment variable).
 
 Install the dependencies and start it:
 
@@ -69,15 +64,57 @@ npm install
 npm start
 ```
 
-Then check the endpoint:
-
-```sh
-curl http://localhost:3000/
-# {"message":"Server is running"}
-```
-
 The front end is not served by this server yet — it is still opened directly
 as a file. Connecting the two comes in a later task.
+
+## API
+
+Items live in an in-memory array, so the data resets every time the server
+restarts.
+
+| Method | Path | Success | Errors |
+| --- | --- | --- | --- |
+| `GET` | `/` | `200` — `{ "message": "Server is running" }` | — |
+| `GET` | `/api/items` | `200` — array of items | — |
+| `GET` | `/api/items/:id` | `200` — the item | `404` |
+| `POST` | `/api/items` | `201` — the created item | `400` |
+| `PUT` | `/api/items/:id` | `200` — the updated item | `400`, `404` |
+| `DELETE` | `/api/items/:id` | `200` — the deleted item | `404` |
+
+Any other path returns `404` with `{ "error": "Not found" }`.
+
+### Item shape
+
+```json
+{
+  "id": 1,
+  "title": "Set up the project repository",
+  "dueDate": "2026-07-27",
+  "priority": "low",
+  "completed": true
+}
+```
+
+`title` is required and must be non-empty. `priority` must be `low`, `medium`
+or `high` and defaults to `medium`. `dueDate` defaults to `null` and
+`completed` to `false`. `id` is assigned by the server and cannot be changed —
+a `PUT` replaces the item's other fields but keeps its `id`.
+
+### Examples
+
+```sh
+curl http://localhost:3000/api/items
+
+curl -X POST http://localhost:3000/api/items \
+  -H 'Content-Type: application/json' \
+  -d '{"title":"Write the CRUD endpoints","priority":"high"}'
+
+curl -X PUT http://localhost:3000/api/items/3 \
+  -H 'Content-Type: application/json' \
+  -d '{"title":"Write the CRUD endpoints","priority":"high","completed":true}'
+
+curl -X DELETE http://localhost:3000/api/items/3
+```
 
 ## Running the front end
 
